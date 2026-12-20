@@ -68,7 +68,7 @@ assert.match(index, /查看 7 项工作方法/);
 assert.doesNotMatch(index, /长期主义者|终身学习者/);
 assert.match(index, /工业绿色微电网评价软件/);
 assert.match(index, /工业技术改造投资管理平台项目/);
-assert.match(index, /口腔小程序项目/);
+assert.doesNotMatch(index, /口腔小程序项目/);
 assert.doesNotMatch(index, /DeliveryRail|工作闭环|证据与公开边界/);
 assert.match(index, /application\/ld\+json/);
 assert.match(index, /og\/home\.png/);
@@ -108,9 +108,9 @@ assert.match(learning, /Learner®/);
 assert.match(learning, /#1/);
 assert.match(learning, /不能代替项目成果/);
 
-assert.match(works, /v0\.6\.0/);
-assert.match(works, /r2d validate brief\.json/);
-assert.match(works, /ai-ready report assessment\.json/);
+assert.match(works, /v0\.8\.1/);
+assert.match(works, /quality-ai-writing/);
+assert.match(works, /pre-sign-review/);
 assert.match(works, /SoftwareSourceCode/);
 assert.match(works, /og\/works\.png/);
 
@@ -178,6 +178,13 @@ const forbidden = [
   /已(?:完成|通过)正式 UAT/,
   /已(?:完成|通过)预生产/,
   /已(?:完成|通过)生产验收/,
+  /ai-prototype-to-production-toolkit/i,
+  /ai-launch-red-team/i,
+  /awesome-ai-production-readiness/i,
+  /research-to-decision-toolkit/i,
+  /口腔小程序/,
+  /oral-care/i,
+  /https:\/\/github\.com\/Anonymousyz(?=["'\s<\)])/i,
 ];
 
 for (const file of htmlFiles) {

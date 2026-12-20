@@ -113,9 +113,9 @@ export const analysisMethods = [
       ],
       publicOutputs: [
         {
-          label: 'Research-to-Decision Toolkit',
-          href: 'https://github.com/Anonymousyz/research-to-decision-toolkit',
-          external: true,
+          label: '公开作品说明',
+          href: '/works/',
+          external: false,
         },
       ],
     },
@@ -287,8 +287,8 @@ export const analysisMethods = [
       ],
       publicOutputs: [
         {
-          label: 'Research-to-Decision Toolkit',
-          href: 'https://github.com/Anonymousyz/research-to-decision-toolkit',
+          label: '高质量 AI 写作',
+          href: 'https://github.com/Anonymousyz/quality-ai-writing',
           external: true,
         },
       ],

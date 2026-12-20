@@ -85,9 +85,9 @@ export const applicationMethods = [
       ],
       publicOutputs: [
         {
-          label: 'AI Prototype-to-Production Toolkit',
-          href: 'https://github.com/Anonymousyz/ai-prototype-to-production-toolkit',
-          external: true,
+          label: '代表项目 01（规则与流程设计）',
+          href: '/projects/#industrial-energy-carbon-system',
+          external: false,
         },
       ],
     },
@@ -282,14 +282,14 @@ export const applicationMethods = [
       ],
       publicOutputs: [
         {
-          label: 'AI Prototype-to-Production Toolkit',
-          href: 'https://github.com/Anonymousyz/ai-prototype-to-production-toolkit',
-          external: true,
+          label: '代表项目 01（交付与验收记录）',
+          href: '/projects/#industrial-energy-carbon-system',
+          external: false,
         },
         {
-          label: 'Awesome AI Production Readiness',
-          href: 'https://github.com/Anonymousyz/awesome-ai-production-readiness',
-          external: true,
+          label: '代表项目 02（权限与工作台）',
+          href: '/projects/#industrial-digital-public-service-platform',
+          external: false,
         },
       ],
     },

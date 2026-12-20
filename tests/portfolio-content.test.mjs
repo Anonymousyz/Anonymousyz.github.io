@@ -75,22 +75,20 @@ test('一级定位保持用户确认的原文', () => {
 test('首页事实说明保持确认稿', () => {
   assert.equal(
     heroCopy,
-    '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 3 个项目、7 项工作方法和 5 个公开仓库。'
+    '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 1 个公开仓库。'
   );
 });
 
-test('首页项目固定为一个主案例和两份项目记录', () => {
+test('首页项目固定为一个主案例和一份项目记录', () => {
   assert.equal(featuredCase.title, '工业绿色微电网评价软件');
   assert.equal(featuredCase.href, '/projects/#industrial-energy-carbon-system');
   assert.deepEqual(demos.map((item) => item.title), [
-    '工业技术改造投资管理平台项目',
-    '口腔小程序项目'
+    '工业技术改造投资管理平台项目'
   ]);
   assert.deepEqual(demos.map((item) => item.href), [
-    '/projects/#industrial-digital-public-service-platform',
-    '/projects/#oral-care-mini-program'
+    '/projects/#industrial-digital-public-service-platform'
   ]);
-  assert.deepEqual(demos.map((item) => item.kind), ['内部功能版本 · 界面快照', '受控演示版 · 界面快照']);
+  assert.deepEqual(demos.map((item) => item.kind), ['内部功能版本 · 界面快照']);
 
   const techReform = projects.find((item) => item.id === 'industrial-digital-public-service-platform');
   assert.match(techReform.summary, /项目方案、建设任务和预算.*台账、权限、状态和工作台/);
@@ -129,17 +127,15 @@ test('工作闭环按确认顺序提供具体动作', () => {
 test('代表项目顺序固定', () => {
   assert.deepEqual(projects.map((item) => item.title), [
     '工业绿色微电网评价软件',
-    '工业技术改造投资管理平台项目',
-    '口腔小程序项目'
+    '工业技术改造投资管理平台项目'
   ]);
 });
 
-test('项目页包含三个确认项目且不使用能力证明标签', async () => {
+test('项目页包含两个确认项目且不使用能力证明标签', async () => {
   const source = await readFile(new URL('../src/pages/projects.astro', import.meta.url), 'utf8');
-  assert.deepEqual(projects.slice(0, 3).map((item) => item.id), [
+  assert.deepEqual(projects.map((item) => item.id), [
     'industrial-energy-carbon-system',
-    'industrial-digital-public-service-platform',
-    'oral-care-mini-program'
+    'industrial-digital-public-service-platform'
   ]);
   assert.doesNotMatch(source, /EvidenceBadge|能力证明|成熟度/);
   assert.match(source, /project\.deliveryPath/);
@@ -157,20 +153,16 @@ test('代表项目提供交付路径和公开说明范围', () => {
   }
 });
 
-test('两份数字化项目以脱敏原型快照说明流程与公开边界', () => {
+test('数字化项目以脱敏原型快照说明流程与公开边界', () => {
   const prototypeProjects = projects.filter((project) => project.prototypeShowcase);
   assert.deepEqual(prototypeProjects.map((project) => project.id), [
-    'industrial-digital-public-service-platform',
-    'oral-care-mini-program'
+    'industrial-digital-public-service-platform'
   ]);
 
   for (const project of prototypeProjects) {
     assert.match(project.prototypeShowcase.status, /界面快照/);
     assert.ok(project.prototypeShowcase.intro.length > 0);
-    assert.equal(
-      project.prototypeShowcase.images.length,
-      project.id === 'industrial-digital-public-service-platform' ? 1 : 2
-    );
+    assert.equal(project.prototypeShowcase.images.length, 1);
 
     for (const image of project.prototypeShowcase.images) {
       assert.match(image.src, /^\/images\/projects\//);
@@ -197,13 +189,10 @@ test('工业技术改造项目以一张公共门户首页呈现', async () => {
   const industrialProject = projects.find(
     (project) => project.id === 'industrial-digital-public-service-platform'
   );
-  const oralCareProject = projects.find((project) => project.id === 'oral-care-mini-program');
-
   assert.equal(industrialProject.prototypeShowcase.presentation, undefined);
   assert.equal(industrialProject.prototypeShowcase.images.length, 1);
   assert.equal(industrialProject.prototypeShowcase.images[0].label, '公共门户首页');
   assert.match(industrialProject.prototypeShowcase.images[0].boundary, /不含真实组织、项目、账号或运行地址/);
-  assert.equal(oralCareProject.prototypeShowcase.images.length, 2);
   assert.doesNotMatch(source, /featured-switcher|data-prototype-switcher|role="tablist"|role="tabpanel"/);
   assert.doesNotMatch(css, /project-prototype-showcase__(switcher|tab|viewport)/);
   assert.match(source, /class="project-prototype-showcase__description"/);
@@ -234,15 +223,13 @@ test('证据状态只有三种', () => {
   ]);
 });
 
-test('公开作品列出五个入口', () => {
-  assert.equal(tools.length, 5);
-  for (const tool of tools) {
-    assert.match(tool.href, /^https:\/\/github\.com\/Anonymousyz\//);
-  }
+test('公开作品仅保留高质量 AI 写作仓库', () => {
+  assert.equal(tools.length, 1);
+  assert.equal(tools[0].href, 'https://github.com/Anonymousyz/quality-ai-writing');
 });
 
 test('公开作品提供版本、检查路径和方法边界', () => {
-  assert.deepEqual(tools.map((item) => item.version), ['v0.6.0', 'v0.6.0', '持续维护', 'v0.8.1', '持续维护']);
+  assert.deepEqual(tools.map((item) => item.version), ['v0.8.1']);
 
   for (const tool of tools) {
     assert.ok(tool.runtime.length > 0);
@@ -254,11 +241,7 @@ test('公开作品提供版本、检查路径和方法边界', () => {
 
 test('首页公开作品摘要保持确认稿', () => {
   assert.deepEqual(tools.map((item) => item.homeSummary), [
-    '一组用于界定研究问题、整理证据和比较方案的模板。',
-    '帮助团队检查 AI 原型进入真实业务前还缺什么。',
-    '整理 AI 系统用于真实业务前可查的工程和治理资料。',
-    '一套供方案、报告和技术文档署名前使用的审稿标准。',
-    '一项用于审查 AI 上线方案的结构化红队技能。'
+    '一套供方案、报告和技术文档署名前使用的审稿标准。'
   ]);
 });
 
@@ -290,7 +273,7 @@ test('首页按成果、方法、项目记录和公开作品组织内容', async
   assert.match(source, /PublicWorkIndex/);
   assert.match(source, /heroCopy/);
   assert.match(source, /id="methods"/);
-  assert.match(source, /三个项目分别说明问题、参与工作和公开边界/);
+  assert.match(source, /两个项目分别说明问题、参与工作和公开边界/);
   assert.doesNotMatch(source, /能力证明|成熟度/);
   assert.doesNotMatch(source, /DeliveryRail|WorkLoop|EvidenceBadge/);
 });
@@ -340,13 +323,11 @@ test('作品页只从集中数据渲染公开工具', async () => {
   assert.doesNotMatch(source, /evidence-legend/);
 });
 
-test('研究案例页保留版本和编辑式标题', async () => {
+test('旧研究案例页保留兼容入口并跳转至公开作品页', async () => {
   const source = await readFile(new URL('../src/pages/cases/research-to-decision.astro', import.meta.url), 'utf8');
-  assert.match(source, /Research-to-Decision Toolkit · v0\.6\.0/);
-  assert.match(source, /怎样把研究材料整理成/);
-  assert.match(source, /可以直接查看和运行的内容/);
-  assert.match(source, /公开工具案例/);
-  assert.doesNotMatch(source, /旗舰案例|不是没有资料，而是|不把.*包装成|下一步不是|最终判断仍由负责人/);
+  assert.match(source, /内容已迁移/);
+  assert.match(source, /href="\/works\/"/);
+  assert.doesNotMatch(source, /research-to-decision-toolkit/i);
 });
 
 test('404 页保留三个恢复入口', async () => {
@@ -494,7 +475,7 @@ test('关于页用两条主线说明工作范围', async () => {
   assert.match(about, />联系</);
   assert.match(about, /href="\/projects\/#industrial-energy-carbon-system"/);
   assert.match(about, /href="\/methods\/research-and-judgment\/"/);
-  assert.match(about, /GitHub/);
+  assert.match(about, /quality-ai-writing/);
 });
 
 test('网站不再包含 LinkedIn 入口或结构化数据', async () => {
@@ -550,7 +531,8 @@ test('共享布局使用冷色页面基线', async () => {
   assert.match(header, /label: '方法'/);
   assert.match(header, /href: '\/methods\/'/);
   assert.doesNotMatch(header, /brand-mark/);
-  assert.match(footer, /GitHub/);
+  assert.match(footer, /href="\/works\/"/);
+  assert.doesNotMatch(footer, /https:\/\/github\.com\/Anonymousyz/);
   assert.match(editorial, /\.hero h1 em\s*\{[^}]*color: inherit;[^}]*font-style: normal;[^}]*font-weight: inherit;/s);
   assert.deepEqual(editorial.match(/\.article-shell\s*\{[^}]*\}/g), [
     '.article-shell { width: min(1080px, calc(100% - 76px)); margin-inline: auto; }'
