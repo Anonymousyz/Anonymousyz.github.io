@@ -108,7 +108,7 @@ assert.match(learning, /Learner®/);
 assert.match(learning, /#1/);
 assert.match(learning, /不能代替项目成果/);
 
-assert.match(works, /v0\.8\.1/);
+assert.match(works, /v1\.0\.0/);
 assert.match(works, /quality-ai-writing/);
 assert.match(works, /pre-sign-review/);
 assert.match(works, /SoftwareSourceCode/);

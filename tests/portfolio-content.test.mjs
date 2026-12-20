@@ -229,7 +229,7 @@ test('公开作品仅保留高质量 AI 写作仓库', () => {
 });
 
 test('公开作品提供版本、检查路径和方法边界', () => {
-  assert.deepEqual(tools.map((item) => item.version), ['v0.8.1']);
+  assert.deepEqual(tools.map((item) => item.version), ['v1.0.0']);
 
   for (const tool of tools) {
     assert.ok(tool.runtime.length > 0);

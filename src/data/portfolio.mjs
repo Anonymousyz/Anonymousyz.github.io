@@ -118,7 +118,7 @@ export const tools = [
     summary: '按立意、逻辑、取舍、来源、分寸、陈言、文气和得体检查文稿，并提供脱敏改稿示例和可安装的审稿技能。',
     homeSummary: '一套供方案、报告和技术文档署名前使用的审稿标准。',
     status: '持续维护',
-    version: 'v0.8.1',
+    version: 'v1.0.0',
     runtime: 'Markdown 标准与 Agent Skills',
     quickStart: {
       kind: 'guide',
