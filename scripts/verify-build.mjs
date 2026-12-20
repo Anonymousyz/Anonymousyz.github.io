@@ -113,6 +113,7 @@ assert.match(works, /v1\.0\.0/);
 assert.match(works, /r2d validate brief\.json/);
 assert.match(works, /quality-ai-writing/);
 assert.match(works, /ai-launch-red-team/);
+assert.match(works, /awesome-ai-production-readiness/);
 assert.match(works, /SoftwareSourceCode/);
 assert.match(works, /og\/works\.png/);
 
@@ -181,7 +182,6 @@ const forbidden = [
   /已(?:完成|通过)预生产/,
   /已(?:完成|通过)生产验收/,
   /ai-prototype-to-production-toolkit/i,
-  /awesome-ai-production-readiness/i,
   /口腔小程序/,
   /oral-care/i,
   /https:\/\/github\.com\/Anonymousyz(?=["'\s<\)])/i,

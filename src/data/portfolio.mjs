@@ -1,6 +1,6 @@
 export const positioning = ['从分析到决策', '从技术到应用'];
 
-export const heroCopy = '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 3 个公开仓库。';
+export const heroCopy = '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 4 个公开仓库。';
 
 export const featuredCase = {
   index: '01',
@@ -176,5 +176,27 @@ export const tools = [
     proofTypes: ['8 条否决条件', '七维快检', '5 个虚构示例', 'Agent Skill'],
     methodBoundary: '技能只根据方案描述提出缺口和追问，不核实事实，也不构成批准。',
     href: 'https://github.com/Anonymousyz/ai-launch-red-team'
+  },
+  {
+    index: '04',
+    title: 'AI 上线资源目录',
+    question: '准备评审或落地 AI 应用时，去哪查经过核验的评测、监控、安全与治理工具？',
+    summary: '收录 66 项经严格核验的公开资源（54 条 GitHub 元数据校验通过，标注上游归档状态），覆盖评测框架、MCP 安全检查、可观测性与监管参考，并提供可机读 JSON 目录。',
+    homeSummary: '一份经严格链接与元数据核验的 66 项 AI 上线资源目录。',
+    status: '持续维护',
+    version: '持续维护',
+    runtime: 'Markdown 目录、JSON Schema 与校验脚本',
+    quickStart: {
+      kind: 'guide',
+      label: '使用顺序',
+      items: [
+        '按 README 快速索引找到评测、监控、MCP 安全或监管参考',
+        '查看 data/link-check-report.json 确认最近一次严格核验结果',
+        '接入 data/resources.json 做自动化检索或内部选型参考'
+      ]
+    },
+    proofTypes: ['66 项核验资源', 'JSON 目录与 Schema', '链接校验报告', '上游归档标注'],
+    methodBoundary: '目录只核验链接、仓库元数据与归档状态，不构成选型背书、安全认证或合规结论。',
+    href: 'https://github.com/Anonymousyz/awesome-ai-production-readiness'
   }
 ];
