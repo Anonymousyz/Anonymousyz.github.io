@@ -75,7 +75,7 @@ test('一级定位保持用户确认的原文', () => {
 test('首页事实说明保持确认稿', () => {
   assert.equal(
     heroCopy,
-    '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 1 个公开仓库。'
+    '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 3 个公开仓库。'
   );
 });
 
@@ -223,13 +223,15 @@ test('证据状态只有三种', () => {
   ]);
 });
 
-test('公开作品仅保留高质量 AI 写作仓库', () => {
-  assert.equal(tools.length, 1);
-  assert.equal(tools[0].href, 'https://github.com/Anonymousyz/quality-ai-writing');
+test('公开作品列出三个核心入口', () => {
+  assert.equal(tools.length, 3);
+  for (const tool of tools) {
+    assert.match(tool.href, /^https:\/\/github\.com\/Anonymousyz\//);
+  }
 });
 
 test('公开作品提供版本、检查路径和方法边界', () => {
-  assert.deepEqual(tools.map((item) => item.version), ['v1.0.0']);
+  assert.deepEqual(tools.map((item) => item.version), ['v0.6.0', 'v1.0.0', '持续维护']);
 
   for (const tool of tools) {
     assert.ok(tool.runtime.length > 0);
@@ -241,7 +243,9 @@ test('公开作品提供版本、检查路径和方法边界', () => {
 
 test('首页公开作品摘要保持确认稿', () => {
   assert.deepEqual(tools.map((item) => item.homeSummary), [
-    '一套供方案、报告和技术文档署名前使用的审稿标准。'
+    '一套把研究材料整理为证据台账、冲突裁决与决策包的工具。',
+    '一套供方案、报告和技术文档署名前使用的审稿标准。',
+    '一项用于审查 AI 上线方案的零代码红队技能。'
   ]);
 });
 

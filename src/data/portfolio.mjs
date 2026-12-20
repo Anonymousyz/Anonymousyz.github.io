@@ -1,6 +1,6 @@
 export const positioning = ['从分析到决策', '从技术到应用'];
 
-export const heroCopy = '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 1 个公开仓库。';
+export const heroCopy = '过去 8 年，我做产业研究、政策分析和重大项目，也参与产品和软件建设。这个网站收录 2 个项目、7 项工作方法和 3 个公开仓库。';
 
 export const featuredCase = {
   index: '01',
@@ -113,9 +113,31 @@ export const homeEvidence = {
 export const tools = [
   {
     index: '01',
+    title: 'Research-to-Decision Toolkit',
+    question: '材料很多，怎样把问题、证据和选择说清楚？',
+    summary: '提供五步研究工作流、A/B/C/D 证据评级、同级来源冲突裁决与轻量决策简报校验，把待决定的问题、证据、备选和下一步整理成可上会的决策包。',
+    homeSummary: '一套把研究材料整理为证据台账、冲突裁决与决策包的工具。',
+    status: '可公开复查',
+    version: 'v0.6.0',
+    runtime: 'Python 3.9+ 与 Markdown 模板',
+    quickStart: {
+      kind: 'command',
+      label: '三步试用',
+      items: [
+        'r2d init brief.json',
+        'r2d validate brief.json',
+        'r2d report brief.json --output decision_report.md'
+      ]
+    },
+    proofTypes: ['五步研究工作流', '证据台账与冲突模板', 'CLI 校验', '虚构案例'],
+    methodBoundary: '工具只检查材料结构，不判断来源是否真实，也不代替负责人作决定。',
+    href: 'https://github.com/Anonymousyz/research-to-decision-toolkit'
+  },
+  {
+    index: '02',
     title: '高质量 AI 写作',
     question: '方案、报告或技术文档署名前，怎么判断它经不经得起审阅？',
-    summary: '按立意、逻辑、取舍、来源、分寸、陈言、文气和得体检查文稿，并提供脱敏改稿示例和可安装的审稿技能。',
+    summary: '提供署前总标准、三线分审（事实 / 推理 / 文风）、主张与边界表、双层写法及 15 篇虚构或脱敏判例，并附 5 个可安装审稿技能。',
     homeSummary: '一套供方案、报告和技术文档署名前使用的审稿标准。',
     status: '持续维护',
     version: 'v1.0.0',
@@ -125,12 +147,34 @@ export const tools = [
       label: '阅读顺序',
       items: [
         '从 STANDARD.md 了解署前复查、否决情形和八个维度',
-        '按 principles/ 查看每个维度的定义、问句和改法',
-        '安装 pre-sign-review，在署名前做一次全检'
+        '按 notes/ 查看三线分审、证据边界和双层写法',
+        '安装 pre-sign-review 或 three-line-audit 做署前复查'
       ]
     },
-    proofTypes: ['评审标准', '脱敏判例', '测试', 'Agent Skills'],
+    proofTypes: ['评审标准', '脱敏判例', '校验脚本', 'Agent Skills'],
     methodBoundary: '它只提供审稿标准和检查顺序，不能代替事实核查、专业审核，也不能替作者承担署名责任。',
     href: 'https://github.com/Anonymousyz/quality-ai-writing'
+  },
+  {
+    index: '03',
+    title: 'AI 上线否决卡',
+    question: '一份 AI 上线方案在接触真实业务前还缺哪些条件？',
+    summary: '按数据授权、模型边界、人工复核、日志追溯、回滚负责、评估、成本和演示差距逐项追问，含金融投研 AI 与企业多 Agent 审批等 5 个虚构示例。',
+    homeSummary: '一项用于审查 AI 上线方案的零代码红队技能。',
+    status: '可公开复查',
+    version: '持续维护',
+    runtime: 'Cursor、Codex、Antigravity',
+    quickStart: {
+      kind: 'guide',
+      label: '使用步骤',
+      items: [
+        '安装 ai-launch-red-team 技能',
+        '粘贴准备上线或试点的方案描述',
+        '根据否决卡补齐证据、责任和控制条件'
+      ]
+    },
+    proofTypes: ['8 条否决条件', '七维快检', '5 个虚构示例', 'Agent Skill'],
+    methodBoundary: '技能只根据方案描述提出缺口和追问，不核实事实，也不构成批准。',
+    href: 'https://github.com/Anonymousyz/ai-launch-red-team'
   }
 ];

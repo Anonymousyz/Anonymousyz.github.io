@@ -16,14 +16,16 @@ const personSchema = {
   name: 'Anonymousyz',
   url: 'https://decideandbuild.com/',
   sameAs: [
-    'https://github.com/Anonymousyz/quality-ai-writing'
+    'https://github.com/Anonymousyz/research-to-decision-toolkit',
+    'https://github.com/Anonymousyz/quality-ai-writing',
+    'https://github.com/Anonymousyz/ai-launch-red-team'
   ]
 };
 ---
 
 <Layout
   title="Anonymousyz｜从分析到决策，从技术到应用"
-  description="2 个项目、7 项工作方法和 1 个公开仓库，分别呈现项目实践、做事方法和中文专业写作审校标准。"
+  description="2 个项目、7 项工作方法和 3 个公开仓库，分别呈现项目实践、做事方法与研究审校上线工具。"
   image="/og/home.png"
   structuredData={personSchema}
 >
@@ -60,7 +62,7 @@ const personSchema = {
     <section class="home-public-works shell" id="works">
       <header>
         <h2>公开作品</h2>
-        <p>公开仓库说明使用方式、版本和适用边界。</p>
+        <p>每个仓库都说明使用方式、版本和适用边界。</p>
       </header>
       <PublicWorkIndex works={tools} />
     </section>
