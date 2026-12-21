@@ -86,7 +86,7 @@ test('产品、视觉和工程页回答不同层次的问题', () => {
   assert.match(JSON.stringify(visual), /已经能说清设计规则和人工检查方法/);
   assert.match(JSON.stringify(visual), /程序可以先找出偏差/);
 
-  assert.match(engineering.lead, /^交付一套系统，不只看代码能不能跑起来，还要看后来有没有人能接手、维护。/);
+  assert.match(engineering.lead, /^交付一套系统，不只看代码能不能运行，还要看后来有没有人能接手、维护。/);
   assert.deepEqual(engineering.map.steps, [
     '立项判断',
     '问题验证',
