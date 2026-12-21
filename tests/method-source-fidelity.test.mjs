@@ -22,15 +22,18 @@ test('研究页保留决策问题、证据链和结论树的完整路径', () =>
 test('多元思维页区分规律、工具与人物视角', () => {
   const article = methodBySlug['plural-thinking'];
   const text = JSON.stringify(article);
-  assert.match(article.lead, /^遇到复杂问题，我会换几个角度看一看，找出原判断可能漏掉的条件。/);
+  assert.match(article.lead, /^先别选模型，先还原问题。/);
   assert.deepEqual(article.map.steps, [
     '目标：要解决什么问题',
     '事实：已经知道什么',
     '验证：下一步先做什么',
   ]);
-  assert.match(text, /跨领域类比.*不能充当证据/);
-  assert.match(text, /换个立场看问题/);
-  assert.match(text, /不等于这些人真的参与过/);
+  assert.match(text, /规律与模型/);
+  assert.match(text, /D｜跨领域类比/);
+  assert.match(text, /思维工具/);
+  assert.match(text, /人物视角/);
+  assert.match(text, /不能代替事实核验/);
+  assert.match(text, /不写记录/);
 });
 
 test('学习、研究和写作页以明确的主体和动作开篇', () => {

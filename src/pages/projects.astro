@@ -7,7 +7,7 @@ import { projects } from '../data/portfolio.mjs';
 
 <Layout
   title="项目与实践｜Anonymousyz"
-  description="2 个项目记录，说明我做了什么、项目进展到哪一步，以及哪些内容可以公开。"
+  description="两项实践记录：面临的问题、参与的工作与当前进展。"
   image="/og/projects.png"
 >
   <SiteHeader current="projects" />
@@ -15,8 +15,8 @@ import { projects } from '../data/portfolio.mjs';
   <main>
     <section class="editorial-hero shell">
       <p class="editorial-eyebrow">项目</p>
-      <h1>2 个项目</h1>
-      <p class="editorial-lead">2 个项目分别处在可部署和内部功能阶段。本页写明我的工作、当前进度和公开范围；界面均使用脱敏样例数据。</p>
+      <h1>两项实践记录</h1>
+      <p class="editorial-lead">一项已形成可部署版本，一项处于内部功能阶段。以下说明面临的问题、我的工作及当前进展；界面采用脱敏数据。</p>
     </section>
 
     <nav class="project-jump shell" aria-label="项目索引">
@@ -37,22 +37,13 @@ import { projects } from '../data/portfolio.mjs';
 
         <div class="project-facts">
           <article>
-            <span>问题</span>
+            <span>问题与取舍</span>
             <p>{project.problem}</p>
-          </article>
-          <article>
-            <span>我的工作</span>
-            <p>{project.role}</p>
-          </article>
-        </div>
-
-        <div class="project-facts">
-          <article>
-            <span>关键做法</span>
             <ul>{project.decisions.map((item) => <li>{item}</li>)}</ul>
           </article>
           <article>
-            <span>当前进度</span>
+            <span>职责与进展</span>
+            <p>{project.role}</p>
             <ul>{project.results.map((item) => <li>{item}</li>)}</ul>
           </article>
         </div>
@@ -62,7 +53,7 @@ import { projects } from '../data/portfolio.mjs';
             <div class="project-prototype-showcase__head">
               <div>
                 <p class="editorial-kicker">{project.prototypeShowcase.status}</p>
-                <h3 id={project.id + '-prototype-title'}>界面快照</h3>
+                <h3 id={project.id + '-prototype-title'}>界面示例</h3>
               </div>
               <p>{project.prototypeShowcase.intro}</p>
             </div>
@@ -85,25 +76,19 @@ import { projects } from '../data/portfolio.mjs';
           </section>
         )}
 
-        <div class="project-facts">
-          <article>
-            <span>工作路径</span>
+        <div class="project-boundary project-boundary--compact">
+          <div>
+            <strong>工作路径</strong>
             <p>{project.deliveryPath}</p>
-          </article>
-          <article>
-            <span>公开内容</span>
-            <ul>{project.publicScope.map((item) => <li>{item}</li>)}</ul>
-          </article>
-        </div>
-
-        <div class="project-boundary">
-          <strong>未公开内容</strong>
-          <p>{project.boundary}</p>
+          </div>
+          <div>
+            <strong>公开内容 / 未公开内容</strong>
+            <p>{project.publicScope.join('、')}；{project.boundary}</p>
+          </div>
         </div>
       </section>
     ))}
   </main>
-
 
   <SiteFooter />
 </Layout>
