@@ -10,44 +10,44 @@ test('研究页保留决策问题、证据链和结论树的完整路径', () =>
     '列出要核对的事实',
     '比较不同解释',
     '比较几种做法',
-    '先做一步可验证的行动',
+    '先采取一步可验证的行动',
     '记录结果，按时复核',
   ]);
   assert.match(JSON.stringify(article), /摸情况|验判断|比方案/);
-  assert.match(JSON.stringify(article), /证据记录表/);
+  assert.match(JSON.stringify(article), /证据台账/);
   assert.match(JSON.stringify(article), /问题树/);
-  assert.match(JSON.stringify(article), /什么时候停止研究/);
+  assert.match(JSON.stringify(article), /停止研究的时机/);
 });
 
 test('多元思维页区分规律、工具与人物视角', () => {
   const article = methodBySlug['plural-thinking'];
   const text = JSON.stringify(article);
-  assert.match(article.lead, /^先别选模型，先还原问题。/);
+  assert.match(article.lead, /^面对复杂问题，仅凭单一领域的经验很难看清全貌。/);
   assert.deepEqual(article.map.steps, [
     '目标：要解决什么问题',
     '事实：已经知道什么',
     '验证：下一步先做什么',
   ]);
   assert.match(text, /规律与模型/);
-  assert.match(text, /D｜跨领域类比/);
+  assert.match(text, /L4｜跨领域类比/);
   assert.match(text, /思维工具/);
   assert.match(text, /人物视角/);
   assert.match(text, /不能代替事实核验/);
-  assert.match(text, /不写记录/);
+  assert.match(text, /不必记日志/);
 });
 
 test('学习、研究和写作页以明确的主体和动作开篇', () => {
   assert.match(
     methodBySlug.learning.lead,
-    /^遇到拿不准的判断，或第一次接触的系统，我会去查它的依据和运行方式。/
+    /^可靠的学习，始于一个还没弄清的问题。/
   );
   assert.match(
     methodBySlug['research-and-judgment'].lead,
-    /^研究是为一项具体决定服务的：谁来决定、何时决定、有哪些选择。/
+    /^信息越多，有时反而越难作判断。/
   );
   assert.match(
     methodBySlug.writing.lead,
-    /^写作一面帮我把判断理清，一面把它讲给读者。/
+    /^把想法落到纸面，是为了早点看见自己哪里跳步。/
   );
 });
 
@@ -80,13 +80,13 @@ test('产品、视觉和工程页回答不同层次的问题', () => {
   assert.deepEqual(visual.map.steps, [
     '先让信息好找',
     '同一含义用同一规则',
-    '删去不服务任务的形式',
+    '删去不服务于任务的形式',
   ]);
-  assert.match(JSON.stringify(visual), /信息量和留白|Design Tokens|快速检查|完整检查|程序读取/);
+  assert.match(JSON.stringify(visual), /信息量和留白|design tokens|快速检查|完整检查|程序读取/i);
   assert.match(JSON.stringify(visual), /已经能说清设计规则和人工检查方法/);
   assert.match(JSON.stringify(visual), /程序可以先找出偏差/);
 
-  assert.match(engineering.lead, /^交付一套系统，不只看代码能不能运行，还要看后来有没有人能维护、接手。/);
+  assert.match(engineering.lead, /^交付一套系统，不只看代码能不能跑起来，还要看后来有没有人能接手、维护。/);
   assert.deepEqual(engineering.map.steps, [
     '立项判断',
     '问题验证',

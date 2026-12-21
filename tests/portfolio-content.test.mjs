@@ -243,10 +243,10 @@ test('公开作品提供版本、检查路径和方法边界', () => {
 
 test('首页公开作品摘要保持确认稿', () => {
   assert.deepEqual(tools.map((item) => item.homeSummary), [
-    '把研究材料整理成证据台账、冲突记录和决策包的工具。',
+    '把研究材料整理成证据台账、冲突记录和决策简报的工具。',
     '供方案、报告和技术文档署名前用的审稿标准。',
-    '用来审查 AI 上线方案的零代码红队技能。',
-    '66 项经链接与元数据核验的 AI 上线资源目录。'
+    '免写代码的 AI 上线方案红队审阅技能。',
+    '66 项经链接核验的 AI 上线资源目录（含 54 项 GitHub 仓库校验）。'
   ]);
 });
 
@@ -278,7 +278,7 @@ test('首页按成果、方法、项目记录和公开作品组织内容', async
   assert.match(source, /PublicWorkIndex/);
   assert.match(source, /heroCopy/);
   assert.match(source, /id="methods"/);
-  assert.match(source, /两个项目分别说明问题、参与工作和公开边界/);
+  assert.match(source, /两个项目均链向完整的问题、职责与边界说明/);
   assert.doesNotMatch(source, /能力证明|成熟度/);
   assert.doesNotMatch(source, /DeliveryRail|WorkLoop|EvidenceBadge/);
 });

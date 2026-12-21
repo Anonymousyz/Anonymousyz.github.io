@@ -18,7 +18,7 @@ test('研究页从证据继续走到行动与复盘', () => {
     '列出要核对的事实',
     '比较不同解释',
     '比较几种做法',
-    '先做一步可验证的行动',
+    '先采取一步可验证的行动',
     '记录结果，按时复核',
   ]);
   for (const term of [
@@ -45,7 +45,7 @@ test('学习页区分个人偏好、参考方法和实际证据', () => {
     assert.match(text, new RegExp(term));
   }
   assert.match(text, /学习方法按需要来用/);
-  assert.match(text, /手头要解决什么问题/);
+  assert.match(text, /解决手头的实际问题/);
   assert.doesNotMatch(text, /我会追问一个判断为什么成立/);
   assert.match(text, /只能说明偏好与过程/);
   assert.doesNotMatch(text, /记忆保持率|≥\s*85%|学习 KPI|25 分钟/);

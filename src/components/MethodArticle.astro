@@ -4,6 +4,11 @@ import '../styles/method-editorial.css';
 const { article } = Astro.props;
 const [methodTitleName, methodTitleDetail] = article.title.split('｜');
 const methodTitleTerms = methodTitleDetail?.split(' · ') ?? [];
+const outputsAreProjects =
+  article.publicOutputs?.length > 0 &&
+  article.publicOutputs.every((item) => item.href.startsWith('/projects/'));
+const outputsLabel = outputsAreProjects ? '实践记录' : '公开作品';
+const outputsHeading = outputsAreProjects ? '查看对应项目' : '查看工具';
 ---
 
 <article class="method-article">
@@ -98,8 +103,8 @@ const methodTitleTerms = methodTitleDetail?.split(' · ') ?? [];
 
       {article.publicOutputs?.length > 0 && (
         <section class="method-public-outputs" aria-labelledby="public-outputs-title">
-          <p class="method-section-label">公开作品</p>
-          <h2 id="public-outputs-title">查看工具</h2>
+          <p class="method-section-label">{outputsLabel}</p>
+          <h2 id="public-outputs-title">{outputsHeading}</h2>
           <div>
             {article.publicOutputs.map((item) => (
               <a

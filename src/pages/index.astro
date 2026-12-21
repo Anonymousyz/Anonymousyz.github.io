@@ -26,7 +26,7 @@ const personSchema = {
 
 <Layout
   title="Anonymousyz｜从分析到决策，从技术到应用"
-  description="2 个项目、7 项工作方法和 4 个公开仓库，分别呈现项目实践、做事方法与研究审校上线工具。"
+  description="2 个项目、7 项工作方法和 4 个公开仓库，呈现项目实践、做事方法以及研究决策、文稿审校与 AI 上线工具。"
   image="/og/home.png"
   structuredData={personSchema}
 >
@@ -47,7 +47,7 @@ const personSchema = {
     <section class="home-methods shell" id="methods">
       <header>
         <h2>两条工作主线</h2>
-        <p>项目解决具体问题；方法记录经反复检验、可随时修正的做法。</p>
+        <p>方法页记录做事原则；项目页交代实际问题与进展。</p>
       </header>
       <HomeMethodSystem relationships={methodRelationships} />
     </section>
@@ -55,7 +55,7 @@ const personSchema = {
     <section class="home-project-records shell" id="project-records">
       <header>
         <h2>项目记录</h2>
-        <p>两个项目分别说明问题、参与工作和公开边界。</p>
+        <p>两个项目均链向完整的问题、职责与边界说明。</p>
       </header>
       <ProjectIndex {featuredCase} {demos} />
     </section>
@@ -63,7 +63,7 @@ const personSchema = {
     <section class="home-public-works shell" id="works">
       <header>
         <h2>公开作品</h2>
-        <p>四个仓库均已标明使用方式、版本和适用边界。</p>
+        <p>四个仓库均标明使用方式、版本或维护状态及适用边界。</p>
       </header>
       <PublicWorkIndex works={tools} />
     </section>
