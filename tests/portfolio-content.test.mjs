@@ -231,7 +231,7 @@ test('公开作品列出四个核心入口', () => {
 });
 
 test('公开作品提供版本、检查路径和方法边界', () => {
-  assert.deepEqual(tools.map((item) => item.version), ['v0.6.0', 'v1.0.0', '持续维护', '持续维护']);
+  assert.deepEqual(tools.map((item) => item.version), ['v0.6.0', 'v1.0.0', 'v1.0.0', 'v0.4.0']);
 
   for (const tool of tools) {
     assert.ok(tool.runtime.length > 0);
